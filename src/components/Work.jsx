@@ -6,7 +6,7 @@ export function SelectedWork({index = false}) {
   const Title = index ? 'h2' : 'h3'
   return <section className="work wrap" id="selected-work" aria-labelledby="work-heading">
     <div className="section-head"><Heading id="work-heading">Selected work</Heading><span className="rule"/></div>
-    <div className="cases">{studies.map(study => <article className="case-row" key={study.slug}>
+    <div className="cases">{studies.map(study => <article className="case-row" data-study={study.slug} key={study.slug}>
       <StudyVisual slug={study.slug}/>
       <div className="case-copy"><div className="eyebrow">{study.category}</div><p className="client">{study.client}</p><Title>{study.title}</Title><p>{study.summary}</p>
       <a className="text-link" href={studyPath(study)} aria-label={'Read case study: ' + study.client}>Read case study <span aria-hidden="true">↗</span></a></div>
@@ -24,7 +24,7 @@ export function MoreWork() {
 
 export function CaseStudy({study}) {
   const next = studies[(studies.indexOf(study) + 1) % studies.length]
-  return <article className="wrap case-page"><a className="text-link" href="/projects/">← All work</a>
+  return <article className="wrap case-page" data-study={study.slug}><a className="text-link" href="/projects/">← All work</a>
     <header className="page-lead"><div className="eyebrow">{study.client} · {study.category}</div><h1>{study.title}</h1><p>{study.summary}</p></header>
     <figure><StudyVisual slug={study.slug}/><figcaption>{{
       thinkar: 'The original dashboard compared six district indicators alongside the distribution of CSR spending by sector. This excerpt shows the indicator comparison.',

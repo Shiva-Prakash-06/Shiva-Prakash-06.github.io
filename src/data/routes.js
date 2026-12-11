@@ -4,7 +4,7 @@ export const site = 'https://shiva-prakash-06.github.io'
 export const pages = {
   '/': ['Business & Financial Analytics', 'Financial models, dashboards and workflow tools by Shiva Prakash. Explore selected work in finance, business intelligence and event operations.'],
   '/projects/': ['Selected work', 'Case studies, additional projects and ongoing research by Shiva Prakash.'],
-  '/experience/': ['Experience', 'Internships in business analytics and development, and leadership at CHRIST.'],
+  '/experience/': ['Experience', 'Explore Shiva’s role at DOC Analytica, including Acumen, Intellect and the society’s web projects, alongside internships at Thinkar and Suvidha.'],
   '/about/': ['About', 'Education, skills and credentials in applied finance, business intelligence and programming.'],
   '/contact/': ['Contact', 'Get in touch with Shiva Prakash by email or LinkedIn.'],
   ...Object.fromEntries(studies.map(s => [studyPath(s), [s.client + ' — ' + s.title, s.summary]])),
