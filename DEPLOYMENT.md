@@ -22,7 +22,7 @@ Follow these steps to deploy your portfolio to GitHub Pages.
 ### 2. Initialize Git (if not already done)
 
 ```bash
-cd /Users/Shiva_1/Desktop/my-portfolio
+cd my-portfolio
 git init
 git add .
 git commit -m "Initial commit: Complete portfolio website"
