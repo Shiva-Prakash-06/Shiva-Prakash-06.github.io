@@ -5,10 +5,14 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: 'portfolio-dev-entry',
-      apply: 'serve',
-      transformIndexHtml() {
-        return [{ tag: 'script', attrs: { type: 'module', src: '/src/main.jsx' }, injectTo: 'body' }]
+      name: 'portfolio-entry',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(_html, context) {
+          // Development renders React. Built pages only need the scroll enhancement.
+          const src = context.server ? '/src/main.jsx' : '/src/start-motion.js'
+          return [{ tag: 'script', attrs: { type: 'module', src }, injectTo: 'body' }]
+        },
       },
     },
   ],

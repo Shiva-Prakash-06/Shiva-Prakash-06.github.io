@@ -1,6 +1,6 @@
 # Shiva Prakash’s portfolio
 
-A React and Vite portfolio for business and financial analytics. The production site serves static HTML, including project pages, with no client-side JavaScript requirement.
+A React and Vite portfolio for business and financial analytics. The production site serves static HTML, including project pages. A small browser script plays one-time visual reveals on scroll. Content and navigation work with JavaScript disabled.
 
 ## Development
 
