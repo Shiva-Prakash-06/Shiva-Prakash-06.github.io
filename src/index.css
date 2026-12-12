@@ -436,3 +436,8 @@ h1,h2,h3,.client,.contact-links a { overflow-wrap:anywhere }
     }
   }
 }
+
+/* Smooth the homepage work shortcut while preserving native fragment navigation. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has(.hero a[href="#selected-work"]) { scroll-behavior: smooth }
+}
