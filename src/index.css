@@ -450,10 +450,28 @@ h1,h2,h3,.client,.contact-links a { overflow-wrap:anywhere }
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 68% 70% at 91% 14%,
-      rgb(113 168 247 / 24%), rgb(168 199 245 / 12%) 54%, transparent 100%);
+    background:
+      radial-gradient(55% 40% at 78% 8%, rgb(96 165 250 / 19%), transparent 60%),
+      radial-gradient(45% 35% at 10% 30%, rgb(191 219 254 / 19%), transparent 55%),
+      linear-gradient(180deg, #f3f5f8, #f6f7f9 32%);
   }
-  .hero {
-    background: radial-gradient(ellipse at 91% 14%, #254266, transparent 65%), var(--navy);
+  .mast { background: rgb(255 255 255 / 55%); color: var(--ink) }
+  .mast-inner { border-color: #cdd6df }
+  .wordmark svg { color: var(--bronze) }
+  .hero { background: transparent; color: var(--ink) }
+  .hero-copy > p { color: var(--muted) }
+  .hero-kicker { color: var(--bronze) }
+  .hero .secondary { color: white }
+  .portrait { isolation: isolate }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(60% 50% at 70% 20%, rgb(96 165 250 / 26%), transparent 70%);
+    filter: blur(24px);
+    pointer-events: none;
   }
+  .section-intro { background: rgb(255 255 255 / 45%) }
 }
