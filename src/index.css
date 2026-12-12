@@ -441,3 +441,38 @@ h1,h2,h3,.client,.contact-links a { overflow-wrap:anywhere }
 @media screen and (prefers-reduced-motion: no-preference) {
   html:has(.hero a[href="#selected-work"]) { scroll-behavior: smooth }
 }
+
+/* Repeat a section's ink and paper colours through its heading and links. */
+@media screen {
+  .case-copy {
+    padding: clamp(16px, 2.4vw, 30px);
+    border-inline-start: 3px solid var(--accent);
+    background: linear-gradient(110deg, var(--wash), var(--paper) 94%);
+  }
+  .case-copy .client, .detail-block h2, .case-page .text-link {
+    color: var(--accent);
+  }
+  .band > h2, .doc-intro h2, .doc-events > h3, .wing-summary h3 {
+    color: var(--accent, var(--teal));
+  }
+  .band > h2::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 4px;
+    margin-bottom: .35em;
+    background: currentColor;
+  }
+  #leadership, #credentials, #internships { --accent: var(--ochre); --wash: var(--ochre-wash) }
+  .record .eyebrow, .record .text-link { color: var(--accent, var(--teal)) }
+  .evidence-links a {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline: 16px;
+    background: linear-gradient(90deg, var(--wash), transparent);
+  }
+  .evidence-links strong { color: var(--accent) }
+  .case-page thead { background: var(--wash); color: var(--accent) }
+  .contact-links a { text-decoration: underline; text-decoration-color: var(--teal) }
+  footer { border-top: 3px solid #86b6a7 }
+  footer .contact-links a { text-decoration-color: var(--gold) }
+}
