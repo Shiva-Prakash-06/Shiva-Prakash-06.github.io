@@ -403,3 +403,36 @@ h1,h2,h3,.client,.contact-links a { overflow-wrap:anywhere }
   .section-links { display: none }
   .site-preview { break-inside: avoid }
 }
+
+@keyframes reading-progress {
+  from { transform: scaleX(0) }
+  to { transform: scaleX(1) }
+}
+@keyframes print-settle {
+  from { scale: .94; rotate: -1deg }
+  to { scale: 1; rotate: 0deg }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) and (animation-range: entry 100%) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 4px;
+      z-index: 8;
+      pointer-events: none;
+      background: linear-gradient(90deg, #328478, #f4c969);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    .case-row .visual, .case-page figure .visual, .site-preview .preview-frame {
+      view-timeline-name: --print-entry;
+    }
+    .case-row .visual > *, .case-page figure .visual > *, .site-preview .preview-frame img {
+      animation: print-settle linear both;
+      animation-timeline: --print-entry;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
