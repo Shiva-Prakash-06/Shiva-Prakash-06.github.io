@@ -451,14 +451,19 @@ h1,h2,h3,.client,.contact-links a { overflow-wrap:anywhere }
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(55% 40% at 78% 8%, rgb(96 165 250 / 19%), transparent 60%),
-      radial-gradient(45% 35% at 10% 30%, rgb(191 219 254 / 19%), transparent 55%),
+      radial-gradient(62% 52% at 78% 8%, rgb(96 165 250 / 32%), transparent 74%),
+      radial-gradient(49% 42% at 10% 30%, rgb(152 195 250 / 24%), transparent 68%),
       linear-gradient(180deg, #f3f5f8, #f6f7f9 32%);
   }
   .mast { background: rgb(255 255 255 / 55%); color: var(--ink) }
   .mast-inner { border-color: #cdd6df }
   .wordmark svg { color: var(--bronze) }
-  .hero { background: transparent; color: var(--ink) }
+  .hero {
+    background: linear-gradient(108deg, rgb(232 244 255 / 94%), rgb(194 221 251 / 76%));
+    border-block-end: 1px solid #bdd4ee;
+    color: var(--ink);
+  }
+  .hero h1 em span::before { background: #add1fa }
   .hero-copy > p { color: var(--muted) }
   .hero-kicker { color: var(--bronze) }
   .hero .secondary { color: white }
@@ -469,7 +474,7 @@ h1,h2,h3,.client,.contact-links a { overflow-wrap:anywhere }
     inset: -20%;
     z-index: -1;
     border-radius: 50%;
-    background: radial-gradient(60% 50% at 70% 20%, rgb(96 165 250 / 26%), transparent 70%);
+    background: radial-gradient(60% 50% at 70% 20%, rgb(80 147 236 / 38%), transparent 78%);
     filter: blur(40px);
     pointer-events: none;
   }
